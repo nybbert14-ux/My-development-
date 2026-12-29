@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Min säsong 2027</title>
+<meta name="claude:search" content="App för en backs fotbollssäsong 2027 med veckochecklista, träningsreflektion, sömn, utvecklingsplan i block och säsongsmål. Planskissen visar veckans progression.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap">
+<style>
+:root{--bg:#f3f6f2;--card:#fff;--ink:#14211b;--mute:#5d6a63;--turf:#0f4a34;--band:#f2c230;--line:#dbe2dc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1511;--card:#14201a;--ink:#edf3ee;--mute:#96a69c;--line:#26352d}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1511;--card:#14201a;--ink:#edf3ee;--mute:#96a69c;--line:#26352d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+main{max-width:540px;margin:auto;padding:12px 14px 110px}
+h1,h2{font-family:"Barlow Condensed",system-ui,sans-serif;margin:0;line-height:1.1}h1{font-size:30px}h2{font-size:22px;margin:22px 0 6px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.pitch{background:var(--turf);color:#fff;border-radius:16px;padding:14px}
+.top{display:flex;align-items:center;justify-content:space-between}.top button{font-size:30px;padding:0 12px}.top div{text-align:center}
+.field{position:relative;height:74px;border:2px solid #ffffff66;margin:12px 0 6px}
+.field:before,.field:after{content:"";position:absolute;top:14px;bottom:14px;width:11%;border:2px solid #ffffff66}.field:before{left:-2px}.field:after{right:-2px}
+.field i{position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #ffffff66}
+#ball{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--band);transition:left .3s}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:2px 14px}
+label{display:flex;gap:12px;align-items:center;min-height:44px}
+input[type=checkbox]{width:22px;height:22px;accent-color:#1f8a59;flex:none}
+.d{display:grid;grid-template-columns:1fr 74px 74px 74px;justify-items:center;align-items:center;min-height:44px}.d span:first-child{justify-self:start}
+textarea{display:block;margin:0 0 10px;width:100%;min-height:72px;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px}
+.r{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}.r:last-child{border:0}.r b{flex:0 0 92px;font-weight:600}.now{border-left:4px solid var(--band);padding-left:8px}
+.num{display:flex;align-items:center;justify-content:space-between;min-height:56px}.num strong{font:700 34px "Barlow Condensed",sans-serif}.num button{border:1px solid var(--line);border-radius:10px;width:44px;height:44px;font-size:22px}
+#all{display:flex;gap:2px;align-items:flex-end;height:70px;padding:8px 0}#all i{flex:1;background:#1f8a59;min-height:2px}
+#s{color:var(--mute);font-size:14px}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{flex:1;min-width:0;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 0;font-size:12px;font-weight:600;color:var(--mute);border-top:3px solid transparent}.tabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.tabs button[aria-current=page]{color:var(--ink);border-top-color:var(--band)}
+select,input[type=date],input[type=text]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0}label select,label input[type=date]{margin-left:auto}input[type=text]{width:100%;margin:6px 0 10px}.go{display:block;width:100%;background:var(--turf);color:#fff;border-radius:10px;padding:12px;margin:0 0 12px;font-weight:600}.go:disabled{opacity:.5}
+details{margin:0 0 10px}summary{cursor:pointer;color:var(--mute);padding:4px 0}.r textarea{margin:0;min-height:60px;flex:1}
+.sub{flex-wrap:wrap;display:flex;gap:6px;margin:8px 0 12px}.sub button{flex:1 0 auto;min-width:0;padding:9px 10px!important;border:1px solid var(--line);border-radius:10px;padding:9px 2px;font-size:13px}.sub button[aria-pressed=true]{background:var(--turf);color:#fff}
+.fold summary{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:700 22px "Barlow Condensed",system-ui,sans-serif;list-style:none}.fold summary::-webkit-details-marker{display:none}.fold summary:before{content:"▸";margin-right:10px}.fold[open] summary:before{content:"▾"}.fold summary b{margin-left:auto}.fold>.c{margin-top:6px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<p id="s">Hämtar…</p><div class="sub" id="gsub" hidden></div>
+<section id="vecka">
+<div class="pitch"><div class="top"><button id="p" aria-label="Förra veckan">‹</button><div><h1 id="h"></h1><span id="f"></span></div><button id="n" aria-label="Nästa vecka">›</button></div>
+<div class="field"><i></i><span id="ball"></span></div><div id="score"></div></div>
+<p id="today"></p><div id="pre"></div><div id="warn"></div><div id="we"></div>
+<details class="fold"><summary>Teknik <b></b></summary><div class="c" id="g0"></div></details>
+<details class="fold"><summary>Träningsreflektion <b></b></summary><div class="c" id="g1"></div></details>
+<details class="fold"><summary>Taktikanalys <b></b></summary><div class="c" id="g2"></div></details>
+<details class="fold"><summary>Gym <b></b></summary><div class="c" id="g3"></div></details>
+<details class="fold"><summary>Kväll och sömn <b></b></summary><div class="c" id="sleep"></div></details>
+</section>
+<section id="plan" hidden></section>
+<section id="mal" hidden><h1>Mål 2027</h1><button class="go" id="ed"></button><div class="c" id="goals"></div><h2>Teknikblock</h2><div class="c" id="tb"></div><h2>Aktionsblock</h2><div class="c" id="ab"></div><h2>Progression vecka för vecka</h2><div class="c"><div id="all"></div></div></section>
+<section id="match" hidden><h1>Matchlogg</h1><div class="c" id="msum"></div><div id="mgraf"></div><p></p><div class="c"><label>Datum<input type="date" id="md"></label><input type="text" id="mo" placeholder="Motåndare" aria-label="Motåndare"><label>Speltid i minuter<select id="mm"></select></label><label>Från start?<select id="mst"><option>Start</option><option>Inhopp</option><option>Spelade inte</option></select></label><label>Mål<select id="mg"></select></label><textarea id="mb" placeholder="En sak som gick bra" aria-label="Gick bra"></textarea><textarea id="mt" placeholder="En sak att träna på" aria-label="Träna på"></textarea><button class="go" id="ms">Spara match</button></div><div id="ml"></div></section>
+<section id="manad" hidden><h1>Månadsavstämning</h1><p>Fyll i första söndagen varje månad.</p><div class="c"><label>Månad<select id="rm"></select></label><textarea id="r1" placeholder="Vad har blivit bättre?" aria-label="Vad har blivit bättre?"></textarea><textarea id="r2" placeholder="Vad släpar?" aria-label="Vad släpar?"></textarea><textarea id="r3" placeholder="Vad är fokus nu?" aria-label="Vad är fokus nu?"></textarea><button class="go" id="rs">Spara avstämning</button></div><div id="rl"></div></section>
+<section id="logg" hidden></section>
+<section id="pass" hidden><h1>Mina pass</h1><div id="qt"></div><div class="c"><label>Typ<select id="pt"></select></label><label>Datum<input type="date" id="pd"></label><input type="text" id="pw" placeholder="Vad gjorde jag?" aria-label="Passets innehåll"><textarea id="pn" placeholder="Kort reflektion" aria-label="Reflektion"></textarea><button class="go" id="ps">Spara pass</button></div><div id="psub"></div><div id="plist"></div></section>
+<section id="form" hidden><h1>Form i kropp och knopp</h1><p>1 är dåligt och 10 är jävligt bra.</p><div class="c"><label>Datum<input type="date" id="fd"></label><div id="fe"></div><div id="fq"></div><textarea id="fc" placeholder="Kommentar: hur mår jag i dag?" aria-label="Kommentar"></textarea><button class="go" id="fs">Spara formen</button></div><div id="fgraf"></div><div id="fg"></div><h2>Jämför snitt</h2><label>Per<select id="fm"><option value="w">vecka</option><option value="m">månad</option></select></label><div class="c" id="fl"></div><h2>Alla dagar</h2><div class="c" id="fa"></div></section>
+<section id="rutin" hidden></section><section id="takt" hidden><h1>Taktikanalys</h1><div id="qa"></div><div id="te"></div><div class="c"><label>Datum<input type="date" id="td"></label><input type="text" id="tm" placeholder="Match jag kollar" aria-label="Match"><input type="text" id="tp" placeholder="Spelare i fokus" aria-label="Spelare"><div id="tq"></div><div id="tfw" hidden><div>Klipp: video eller bild, max 32 MB per fil</div><input type="file" id="tf" accept="video/*,image/*" multiple></div><input type="text" id="tu" placeholder="Länk till video (https://…)" aria-label="Länk till video"><button class="go" id="ts">Spara analys</button></div><div id="tl"></div></section><section id="akt" hidden></section>
+</main>
+<nav class="tabs"><button data-t="vecka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Vecka</button><button data-t="form"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/></svg>Logga</button><button data-t="mal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l6-7 4 4 8-9M15 6h6v6"/></svg>Utveckling</button><button data-t="rutin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 3"/></svg>Rutiner</button><button data-t="logg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h13v16H5zM9 9h6M9 13h6"/></svg>Reflektion</button></nav>
+<script>
+const $=id=>document.getElementById(id),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const groups=[["Teknik pass 1","Teknik pass 2","Teknik pass 3"],["Måndag","Tisdag","Torsdag","Fredag"],["Taktikanalys 1","Taktikanalys 2"],["Gym pass 1","Gym pass 2","Gym pass 3"]];
+const day=i=>new Date(Date.UTC(2027,0,11+i)),key=w=>day(w*7).toISOString().slice(0,10);
+const fmt=(d,o)=>d.toLocaleDateString("sv-SE",{timeZone:"UTC",...o});
+const act=[["01-11","Duell och kamp","11 jan–14 feb"],["02-15","Egen box","15 feb–21 mar"],["03-22","Positionsspel utan boll","22 mar–25 apr"],["04-26","Positionsspel med boll","26 apr–30 maj"],["05-31","Duell och kamp","31 maj–27 jun"],["06-28","Uppehåll","28 jun–18 jul"],["07-19","Egen box","19 jul–22 aug"],["08-23","Positionsspel utan boll","23 aug–26 sep"],["09-27","Positionsspel med boll","27 sep–17 okt"]];
+const tek=[["01-11","Uppstart","11–17 jan"],["01-18","Första touch, fot och bröst","18 jan–21 feb"],["02-22","Huvudspel","22 feb–28 mar"],["03-29","Vrist längs marken","29 mar–2 maj"],["05-03","Fel fot: vrist, långbollar, mottagning, driv","3–30 maj"],["05-31","Bollbehandling i högfart","31 maj–27 jun"],["06-28","Vila och lek med boll","28 jun–18 jul"],["07-19","Långbollar","19 jul–29 aug"],["08-30","Kroppsfinter, lura press","30 aug–17 okt"]];
+const pick=(l,k)=>l.filter(x=>x[0]<=k).pop();
+let data={},ready=false,save=()=>{},remove=()=>{};
+const short=d=>fmt(d,{day:"numeric",month:"short"}),long=s=>fmt(new Date(s),{weekday:"long",day:"numeric",month:"long",year:"numeric"}),today=()=>new Date().toLocaleDateString("sv-SE");
+let w=Math.min(39,Math.max(0,Math.floor((Date.now()-day(0))/6048e5)));
+const count=k=>Object.values(data[k]||{}).filter(v=>v===true).length;
+const set=(k,f,v)=>{data[k]={...data[k],[f]:v};save(k)};
+function box(id,aria,k=key(w)){const c=el("input");c.type="checkbox";c.checked=!!(data[k]||{})[id];c.disabled=!ready;c.setAttribute("aria-label",aria);c.onchange=()=>{set(k,id,c.checked);totals()};return c}
+function row(id,t,k){const l=el("label");l.append(box(id,t,k),t);return l}
+function totals(){document.querySelectorAll(".fold").forEach(f=>{const a=[...f.querySelectorAll("input[type=checkbox]")];f.querySelector("b").textContent=a.filter(c=>c.checked).length+"/"+a.length});const n=count(key(w));$("ball").style.left=5+n/33*90+"%";$("score").textContent=n+" av 33 avklarade";
+$("all").replaceChildren(...Array.from({length:40},(_,i)=>{const b=el("i");b.style.height=count(key(i))/33*100+"%";b.style.opacity=i==w?1:.45;return b}))}
+function draw(){const k=key(w).slice(5);
+$("h").textContent="Vecka "+(w+2)+", "+short(day(w*7))+" – "+short(day(w*7+6));$("today").textContent="I dag: "+long(today());
+$("f").textContent=bn("a",pick(act,k))+". Teknik: "+bn("t",pick(tek,k));
+let i=0;groups.forEach((g,n)=>{const ids=g.map(()=>i++);if(n===1&&typing()&&$("g1").contains(document.activeElement))return;$("g"+n).replaceChildren(...g.map((t,j)=>n===1?refl(ids[j],info("i"+ids[j],wday(slot(w,j)))+" "+short(new Date(slot(w,j)))):row("i"+ids[j],info("i"+ids[j],t))))});
+const head=el("div","d");head.append(el("span"),el("span",0,"Skärmfritt 1 h"),el("span",0,"Sömn 9–10 h"),el("span",0,"Bokläsning"));
+$("sleep").replaceChildren(head,...Array.from({length:7},(_,j)=>{const r=el("div","d"),d=fmt(day(w*7+j),{weekday:"short",day:"numeric",month:"short"});r.append(el("span",0,d),box("s"+j,"Skärmfritt "+d),box("z"+j,"Sömn "+d),box("r"+j,"Bokläsning "+d));return r}));
+$("ed").textContent=editing?"Klar":"Redigera mål";$("ed").disabled=!ready;
+if(!(typing()&&$("mal").contains(document.activeElement))){const G="Startspelare i P19\n5 mål i P19 Allsvenskan\nTräna med A-laget\nProvspel med seniorlag, div 2 eller högre";
+$("goals").replaceChildren(...(editing?[area("goals",G,"Ett mål per rad","Mål")]:info("goals",G).split("\n").filter(Boolean).map(t=>{const r=el("div","r");r.append(el("span",0,t));return r})));
+const bl=(l,p)=>l.filter(x=>!/Uppstart|Uppehåll|Vila/.test(x[1])).map(x=>{const id=p+x[0],d=el("div"),det=el("details");det.open=opened.has(id);det.ontoggle=()=>det.open?opened.add(id):opened.delete(id);det.append(el("summary",0,"Övningar och upplägg"));[["n","Fokus",x[1]],["o","Övningar",""],["m","Hur mycket (pass i veckan, minuter)",""],["y","Typ av pass",""],["s","Sammanfattning när blocket är slut: vad har jag utvecklat och vad tar jag med?",""]].forEach(([s,t,df])=>det.append(el("div",0,t),area(id+s,df,"",t+" "+x[1])));d.append(row(id,bn(p,x)+", "+x[2],"mal"),det);return d});
+$("tb").replaceChildren(...bl(tek,"t"));$("ab").replaceChildren(...bl(act,"a"))}
+if(!(typing()&&$("plan").contains(document.activeElement)))plan(k);log();passes();form();extra();totals()}
+const typing=()=>!!document.activeElement&&document.activeElement.matches("textarea,input[type=text]"),timers={};
+const slot=(i,j)=>info("d"+key(i)+"-"+j,day(i*7+[0,1,3,4][j]).toISOString().slice(0,10))||day(i*7+[0,1,3,4][j]).toISOString().slice(0,10),wday=s=>{const n=fmt(new Date(s),{weekday:"long"});return n[0].toUpperCase()+n.slice(1)};
+function refl(id,t){const k=key(w),f="n"+id,d=el("div"),a=el("textarea");a.value=(data[k]||{})[f]||"";a.disabled=!ready;a.placeholder="Vad gick bra? Vad tränar jag på?";a.setAttribute("aria-label","Kommentar "+t);
+const put=()=>{clearTimeout(timers[k]);delete timers[k];save(k)};a.oninput=()=>{data[k]={...data[k],[f]:a.value};clearTimeout(timers[k]);timers[k]=setTimeout(put,800)};a.onchange=()=>{put();log()};const lab=el("label",0,"Träningsdatum"),dt=el("input");dt.type="date";dt.value=slot(w,id-3);dt.disabled=!ready;dt.onchange=()=>{setInfo("d"+k+"-"+(id-3),dt.value);draw()};lab.append(dt);d.append(row("i"+id,t),lab,a);return d}
+function log(){const L=[],iso=d=>d.toISOString().slice(0,10),open=h=>()=>{location.hash=h;scrollTo(0,0)};
+if(ready)Object.keys(data).filter(k=>k[0]==="x"&&Date.now()-data[k].gone>2592e5).forEach(k=>{((data[k].doc||{}).v||[]).forEach(c=>assets&&assets.delete(c.id).catch(()=>{}));remove(k)});
+const add=(date,t,x,cat,go,del,d)=>x&&L.push({date,t,x,cat,go,del,d});
+const field=(k,f,rec)=>()=>{trash({...rec,src:k,field:f,val:data[k][f]});set(k,f,"");if(k[0]==="f")dirty=false;draw()};
+const whole=(k,rec)=>()=>{trash({...rec,src:k,doc:data[k]});remove(k);draw()};
+Object.keys(data).forEach(k=>{const d=data[k];
+if(/^20/.test(k)){const i=Math.round((new Date(k)-day(0))/6048e5),go=()=>{w=i;draw();location.hash="vecka"};[...groups[1].map((t,j)=>[slot(i,j),info("i"+(j+3),wday(slot(i,j))),"n"+(j+3)]),[k,"Veckan","note"]].forEach(([date,t,f])=>add(date,t,d[f],"Träning",go,field(k,f,{date,t,x:d[f],cat:"Träning"})))}
+else if(k[0]==="f"){const date=k.slice(1);add(date,"Form",d.c,"Form",()=>{$("fd").value=date;dirty=false;form();open("form")()},field(k,"c",{date,t:"Form",x:d.c,cat:"Form"}))}
+else if(k[0]==="p"&&d.date){const x=[d.what,d.note].filter(Boolean).join(". ");add(d.date,d.type,x,"Pass",()=>{cur.p=k;$("pt").value=d.type;$("pd").value=d.date;$("pw").value=d.what||"";$("pn").value=d.note||"";open("pass")()},whole(k,{date:d.date,t:d.type,x,cat:"Pass"}))}
+else if(k[0]==="t"&&d.date){const x=[d.m,d.p,d.q1,d.q2,d.q3].filter(Boolean).join(". ")||"Klipp";add(d.date,"Analys",x,"Taktik",()=>{editT(k);open("takt")()},whole(k,{date:d.date,t:"Analys",x,cat:"Taktik"}),d)}});
+Object.keys(data).filter(k=>k[0]==="g").forEach(k=>{const d=data[k],x=matchText(d);add(d.date,"Match",x,"Match",()=>{editM(k);open("match")()},whole(k,{date:d.date,t:"Match",x,cat:"Match"}))});
+[[tek,"t"],[act,"a"]].forEach(([l,p])=>l.forEach(x=>{const f=p+x[0]+"s",date="2027-"+x[0],v=info(f,""),t="Block: "+bn(p,x);add(date,t,v,"Block",()=>{opened.add(p+x[0]);open("mal")()},field("info",f,{date,t,x:v,cat:"Block"}))}));
+Object.keys(data).filter(k=>/^r20/.test(k)).forEach(k=>{const x=mtext(data[k]),date=k.slice(1)+"-01",t="Månad";add(date,t,x,"Månad",()=>{$("rm").value=k.slice(1);rdirty=false;open("manad")()},whole(k,{date,t,x,cat:"Månad"}))});
+const out=[el("h1",0,"Mina reflektioner"),...bar("rf",["Alla","Träning","Taktik","Form","Pass","Match","Block","Månad","Papperskorg"],log)];
+L.sort((a,b)=>b.date.localeCompare(a.date));
+if(picked.rf==="Papperskorg"){out.push(el("p",0,"Raderas automatiskt efter tre dagar."));Object.keys(data).filter(k=>k[0]==="x").sort().reverse().forEach(k=>{const e=data[k],c=el("div","c");c.append(line(e.t,e.x),btn("Återställ",()=>{if(e.doc){data[e.src]=e.doc;save(e.src)}else{set(e.src,e.field,[(data[e.src]||{})[e.field],e.val].filter(Boolean).join("\n"));dirty=false}remove(k);draw()}));out.push(el("h2",0,long(e.date)),c)})}
+else L.filter(e=>picked.rf==="Alla"||e.cat===picked.rf).forEach(e=>{const c=el("div","c"),row_=el("div");row_.style.cssText="display:flex;justify-content:space-between";const del=btn("Ta bort",e.del);del.disabled=!ready;row_.append(btn("Redigera",e.go),del);c.append(line(e.t,e.x),...media(e.d),row_);out.push(el("h2",0,long(e.date)),c)});
+if(dl){const b=btn("Spara ner säkerhetskopia",()=>{
+const rows=L.map(e=>e.date+" · "+e.t+": "+e.x),forms=Object.keys(data).filter(k=>k[0]==="f").sort().map(k=>k.slice(1)+" · "+Q.map(([id,t])=>info(id,t)+" "+(data[k][id]||"-")).join(", ")),weeks=Object.keys(data).filter(k=>/^20/.test(k)).sort().map(k=>"Vecka från "+k+": "+count(k)+" av 33");
+dl.save({filename:"min-sasong-"+today()+".txt",data:["Mina anteckningar",...rows,"","Form",...forms,"","Avcheckat",...weeks,"","Reservdata för återställning",JSON.stringify(data)].join("\n")}).catch(()=>{$("s").textContent="Kopian sparades inte. Försök igen."})});b.className="go";out.splice(1,0,b)}
+if(out.length<4)out.push(el("p",0,"Inget här än."));
+if(!window.claude){const l=el("label",0,"Läs in säkerhetskopia"),f=el("input");f.type="file";f.accept=".txt,text/plain";f.onchange=async()=>{try{const text=await f.files[0].text(),mark="Reservdata för återställning\n",i=text.lastIndexOf(mark);if(i<0)throw 0;const d=JSON.parse(text.slice(i+mark.length));data={...data,...d};save("info");draw();$("s").textContent="Kopian är inläst."}catch(e){$("s").textContent="Filen gick inte att läsa. Välj en säkerhetskopia från appen."}};l.append(f);out.splice(2,0,l)}$("logg").replaceChildren(...out)}
+function plan(k){const out=[el("h1",0,"Min plan")];
+const sec=(title,rows)=>{const c=el("div","c");rows.forEach(([a,b,now,fixed])=>{const r=el("div","r"+(now?" now":""));const q=["Måndag","Tisdag","Onsdag","Torsdag","Fredag"].indexOf(a),name=q>=0?a+" "+short(day(w*7+q)):a==="Helgen"?a+" "+short(day(w*7+5))+" – "+short(day(w*7+6)):a;r.append(el("b",0,name),editing&&!fixed?area(title+a,b,"",a):el("span",0,fixed?b:info(title+a,b)));c.append(r)});out.push(el("h2",0,title),c)};
+sec("Röd tråd",[["Kedjan","Vinna duellen, försvara boxen, stå rätt utan boll, bli spelbar med boll"],["Fasta","Fasta situationer i anfall 10 minuter varje vecka"]]);
+const blocks=l=>l.slice().map(x=>[x[2],bn(l===act?"a":"t",x),x===pick(l,k),true]);
+sec("Aktionsblock",blocks(act));sec("Teknikblock",blocks(tek));
+sec("Min vecka",[["Måndag","Teknik på morgonen. Lag 16–18 och gym"],["Tisdag","Skolträning. Lag 16–18 och gym"],["Onsdag","Lagfritt. Lätt teknik och rörlighet"],["Torsdag","Skolträning. Lag 16–18 och gym. Taktik"],["Fredag","Lag 16–18. Kort teknik före eller efter. Återhämtning"],["Helgen","Match ena dagen, helt fysisk vila och taktik den andra"]]);
+
+sec("Huvudet och kroppen",[["Mentalt","Kör mitt eget spel, ta plats och sätt mig själv först"],["Fys","Explosivare första steg, stark och stabil, med Sven"],["Kost","Lär mig vad, när och hur mycket, gärna med kostrådgivare"],["Säg till","Vid smärta eller lång trötthet, och vid huvudvärk eller yrsel efter nick"]]);
+const eb=el("button","go",editing?"Klar":"Redigera planen");eb.disabled=!ready;eb.onclick=toggle;out.splice(1,0,eb);
+$("plan").replaceChildren(...out)}
+const G={form:["form","pass","takt","match"],mal:["mal","plan","akt","manad"]},NAMES={manad:"Månad",match:"Match",form:"Form",pass:"Pass",takt:"Taktik",mal:"Mål",plan:"Plan",akt:"Aktioner"};
+function tab(t){if(!["vecka","plan","mal","logg","pass","form","rutin","takt","akt","match","manad"].includes(t))t="vecka";document.querySelectorAll("section").forEach(s=>s.hidden=s.id!==t);const g=Object.keys(G).find(x=>G[x].includes(t)),head=g||t;document.querySelectorAll(".tabs button").forEach(b=>b.dataset.t===head?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));const sb=$("gsub");sb.hidden=!g;sb.replaceChildren(...(g?G[g]:[]).map(x=>{const b=el("button",0,NAMES[x]);b.setAttribute("aria-pressed",x===t);b.onclick=()=>location.hash=x;return b}));scrollTo(0,0)}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>location.hash=b.dataset.t);onhashchange=()=>{tab(location.hash.slice(1));draw()};
+const move=v=>{if(typing())document.activeElement.blur();w=Math.min(39,Math.max(0,w+v));draw()};$("p").onclick=()=>move(-1);$("n").onclick=()=>move(1);
+const Q=[["k4","Hur känns kroppen?"],["k9","Baksidor"],["k10","Framsidor"],["k6","Vaderna"],["k7","Ljumskarna"],["k8","Energin"],["h4","Stress (10 = ingen stress)"]];
+Q.forEach(([id,t])=>{const l=el("label",0,t),s=el("select");s.id=id;["–",1,2,3,4,5,6,7,8,9,10].forEach((v,i)=>{const o=el("option",0,v);o.value=i||"";s.append(o)});s.onchange=()=>dirty=true;l.append(s);$("fq").append(l)});
+let dirty=false;$("pd").value=$("fd").value=today();
+const avg=a=>{a=a.filter(v=>v>0);return a.length?a.reduce((x,y)=>x+y,0)/a.length:0},num=v=>v?v.toFixed(1).replace(".",","):"–";
+const line=(a,b)=>{const r=el("div","r");r.append(el("b",0,a),el("span",0,b));return r};
+function passes(){$("ps").disabled=!ready;const cats=[...new Set(["Teknik","Gym","Off day mobility",...custom("tps"),...Object.keys(data).filter(k=>k[0]==="p").map(k=>data[k].type)])];if(!cats.includes(picked.ps))picked.ps="Teknik";
+const sel_=$("pt"),was=sel_.value;sel_.replaceChildren(...cats.map(n=>el("option",0,n)));if(sel_.dataset.tab!==picked.ps){sel_.value=picked.ps;sel_.dataset.tab=picked.ps}else if(cats.includes(was))sel_.value=was;
+if(!inside("psub"))$("psub").replaceChildren(el("h2",0,"Sparade pass"),...bar("ps",cats,passes,"tps"));
+const a=Object.keys(data).filter(k=>k[0]==="p"&&data[k].type===picked.ps).sort((x,y)=>(data[y].date+y).localeCompare(data[x].date+x));
+$("plist").replaceChildren(...a.flatMap(k=>{const d=data[k],c=el("div","c"),del=el("button",0,"Ta bort");del.onclick=()=>{if(del.textContent==="Ta bort"){del.textContent="Tryck igen för att ta bort";return}trash({date:d.date,t:d.type,x:[d.what,d.note].filter(Boolean).join(". "),src:k,doc:d});remove(k);passes()};c.append(line(d.type,d.what||""));if(d.note)c.append(el("p",0,d.note));c.append(btn("Redigera",()=>{cur.p=k;$("pt").value=d.type;$("pd").value=d.date;$("pw").value=d.what||"";$("pn").value=d.note||"";scrollTo(0,0)}),del);return[el("h2",0,long(d.date)),c]}))}
+$("ps").onclick=()=>{const what=$("pw").value.trim(),note=$("pn").value.trim(),date=$("pd").value;if(!date||!(what||note)){$("s").textContent="Fyll i datum och vad du gjorde.";return}const isNew=!cur.p,k=cur.p||"p"+Date.now();cur.p=null;data[k]={type:$("pt").value,date,what,note};save(k);picked.ps=data[k].type;if(isNew)tick(data[k].date,TICK[data[k].type]);$("pw").value=$("pn").value="";$("s").textContent="";passes()};
+function form(){$("fs").disabled=!ready;const d=data["f"+$("fd").value]||{};if(!dirty){Q.forEach(([id])=>$(id).value=d[id]||"");$("fc").value=d.c||""}
+const days=Object.keys(data).filter(k=>k[0]==="f").sort(),g={};days.forEach(k=>{let p=k.slice(1,8);if($("fm").value==="w"){const m=new Date(k.slice(1));m.setUTCDate(m.getUTCDate()-(m.getUTCDay()+6)%7);p=m.toISOString().slice(0,10)}(g[p]=g[p]||[]).push(data[k])});
+const part=(l,c)=>avg(l.flatMap(x=>Q.filter(q=>q[0][0]===c).map(q=>x[q[0]])));let prev=0;
+const rows=Object.keys(g).sort().map(p=>{const l=g[p],all=avg(l.flatMap(x=>Q.map(q=>x[q[0]]))),diff=prev?all-prev:0;prev=all;const name=p.length===7?fmt(new Date(p+"-01"),{month:"long",year:"numeric"}):short(new Date(p))+" – "+short(new Date(+new Date(p)+5184e5));return line(name,"Snitt "+num(all)+(diff?" ("+(diff>0?"+":"−")+num(Math.abs(diff)||0)+")":"")+". Kropp "+num(part(l,"k"))+", stress "+num(part(l,"h"))+". "+l.length+" dagar")}).reverse();
+$("fl").replaceChildren(...rows);$("fa").replaceChildren(...days.reverse().map(k=>line(short(new Date(k.slice(1))),long(k.slice(1)).split(" ")[0]+", snitt "+num(avg(Q.map(q=>data[k][q[0]]))))))}
+$("fd").onchange=()=>{dirty=false;form()};$("fm").onchange=form;
+$("fs").onclick=()=>{const date=$("fd").value,d={};Q.forEach(([id])=>{if($(id).value)d[id]=+$(id).value});if(!date||!(Object.keys(d).length||$("fc").value.trim())){$("s").textContent="Välj datum och betygsätt minst en fråga.";return}if($("fc").value.trim())d.c=$("fc").value.trim();data["f"+date]=d;save("f"+date);dirty=false;$("s").textContent="";draw()};
+let assets=null,editing=false,dl=null,adding=null;const picked={rt:"Morgon",ak:"Duell",ps:"Teknik",rf:"Alla"};
+const custom=f=>info(f,"").split("\n").filter(Boolean);
+const setInfo=(f,v)=>{data.info={...data.info,[f]:v};save("info")};
+function bar(g,names,render,f){const d=el("div","sub"),out=[d],pick_=n=>{if(typing())document.activeElement.blur();picked[g]=n;adding=null;render()};
+names.forEach(n=>{const x=btn(n,()=>pick_(n));x.setAttribute("aria-pressed",picked[g]===n);d.append(x)});
+if(!f)return out;
+const plus=btn("+ Ny flik",()=>{adding=adding===g?null:g;render()});plus.disabled=!ready;d.append(plus);
+if(adding===g){const i=el("input");i.type="text";i.placeholder="Namn på fliken";i.setAttribute("aria-label",i.placeholder);const ok=btn("Lägg till",()=>{const n=i.value.trim();if(!n)return;if(!names.includes(n))setInfo(f,[...custom(f),n].join("\n"));i.blur();pick_(n)});ok.className="go";out.push(i,ok)}
+if(editing&&custom(f).includes(picked[g])){const rm=btn("Ta bort fliken "+picked[g],()=>{if(rm.dataset.sure){setInfo(f,custom(f).filter(n=>n!==picked[g]).join("\n"));pick_(names[0])}else{rm.dataset.sure=1;rm.textContent="Tryck igen för att ta bort fliken"}});out.push(rm)}
+return out}const opened=new Set();
+function info(f,d){return (data.info||{})[f]??d}
+function bn(p,x){return info(p+x[0]+"n",x[1])||x[1]}
+function area(f,d,ph,label){const a=el("textarea");a.value=info(f,d);a.placeholder=ph;a.disabled=!ready;a.setAttribute("aria-label",label);const put=()=>{clearTimeout(timers.info);delete timers.info;save("info")};a.oninput=()=>{data.info={...data.info,[f]:a.value};clearTimeout(timers.info);timers.info=setTimeout(put,800)};a.onchange=put;return a}
+function toggle(){if(typing())document.activeElement.blur();editing=!editing;draw()}
+$("ed").onclick=toggle;
+const cur={p:null,t:null},btn=(t,f)=>{const b=el("button",0,t);b.onclick=f;return b};
+const TQ=[["q1","Vad har du sett?"],["q2","Vad gör spelaren bra?"],["q3","Vad kan du ta med till ditt spel?"]];
+TQ.forEach(([id])=>{const a=el("textarea");a.id=id;$("tq").append(el("div",0,""),a)});
+$("td").value=today();
+function editT(k){const d=data[k];cur.t=k;$("td").value=d.date;$("tm").value=d.m||"";$("tp").value=d.p||"";TQ.forEach(([id])=>$(id).value=d[id]||"");$("tu").value=d.u||"";$("tf").value="";scrollTo(0,0)}
+$("ts").onclick=async()=>{const isNew=!cur.t,k=cur.t||"t"+Date.now(),old=data[k]||{},d={date:$("td").value,m:$("tm").value.trim(),p:$("tp").value.trim(),u:$("tu").value.trim(),v:[...(old.v||[])]};TQ.forEach(([id])=>d[id]=$(id).value.trim());const files=assets?[...$("tf").files]:[];
+if(!d.date||!(d.m||d.p||d.q1||d.q2||d.q3||d.u||files.length||d.v.length)){$("s").textContent="Fyll i datum och något om analysen.";return}
+$("ts").disabled=true;let failed=0;for(const file of files){$("ts").textContent="Laddar upp "+file.name+"…";try{const a=await assets.upload(file);d.v.push({id:a.id,type:file.type,name:file.name})}catch(e){failed++}}
+$("ts").textContent="Spara analys";$("ts").disabled=false;cur.t=null;data[k]=d;save(k);if(isNew)tick(d.date,TICK.Taktik);["tm","tp","tu","tf","q1","q2","q3"].forEach(i=>$(i).value="");$("s").textContent=failed?failed+" klipp kunde inte laddas upp. Analysen är sparad, tryck Redigera och försök med en mindre fil.":"";draw();if(failed)scrollTo(0,0)};
+function media(d){const out=(d&&d.v||[]).map(c=>{const image=/^image/.test(c.type),m=el(image?"img":"video");m.src="/_blob/"+c.id;m.style.cssText="display:block;max-width:100%;border-radius:8px;margin:8px 0";if(image)m.alt=c.name;else{m.controls=true;m.playsInline=true;m.preload="metadata"}return m});
+return out.concat(links((d&&d.u)||""))}
+function links(v){return v.split(/\s+/).filter(x=>/^https:\/\//.test(x)).map(x=>{const a=el("a",0,"▶ Öppna video: "+x.slice(8,40)+"…");a.href=x;a.target="_blank";a.rel="noopener";a.style.cssText="display:block;padding:10px 0;overflow-wrap:anywhere";return a})}
+function trash(rec){const k="x"+Date.now();data[k]={...rec,gone:Date.now()};save(k)}
+function analyses(){$("tfw").hidden=true;const ks=Object.keys(data).filter(k=>k[0]==="t"&&data[k].date).sort((a,b)=>(data[b].date+b).localeCompare(data[a].date+a));
+$("tl").replaceChildren(...ks.flatMap(k=>{const d=data[k],c=el("div","c");c.append(line("Match",d.m||"–"),line("Spelare",d.p||"–"));TQ.forEach(([id,t])=>{if(d[id])c.append(el("p",0,info(id,t)+" "+d[id]))});c.append(...media(d),btn("Redigera",()=>editT(k)));return[el("h2",0,long(d.date)),c]}))}
+const inside=id=>typing()&&$(id).contains(document.activeElement);
+function editor(id,list){if(inside(id))return;const b=btn(editing?"Klar":"Redigera rubriker",toggle);b.className="go";b.disabled=!ready;$(id).replaceChildren(b,...(editing?list.map(([k,d])=>area(k,d,d,d)):[]))}
+const AR=[["Duell och kamp","11 jan – 14 feb och 31 maj – 27 jun","Komma in lågt och i balans"],["Försvarsspel egen box","15 feb – 21 mar och 19 jul – 22 aug","Se både boll och motståndare"],["Positionsspel utan boll","22 mar – 25 apr och 23 aug – 26 sep","Titta över axeln innan bollen kommer"],["Positionsspel med boll","26 apr – 30 maj och 27 sep – 17 okt","Alltid vara spelbar"]];
+const RT=[["1. Morgon","Starta dagen lugnt.","Ingen mobil före frukost\nDrick vatten när du vaknar\nTa en kort promenad\nÄt frukost"],
+["2. Prehab före träning","Grunden. Ändra och justera efter behov.","Minibandsgång 10x2, alla håll\nAdductor squeeze med boll 2x20 s\nGlute bridge walk 2x8 per sida\nPogos 2x15\nWorld's greatest stretch 2x5 per sida\nTennisbollskast på ett ben 15 s x 2 per ben\nKoordination: jonglera mot väggen 2x30 s\nReaktion: droppa och fånga 4x2"],
+["3. Återhämtning efter träning och match","30 sekunder per övning, fokus på andningen.","Lätt cykling eller jogg för att få balans\nStretcha efter behov, testa dig fram\nÄt och drick\nVälj tre klipp efter match: två bra, ett att förbättra"],
+["4. Kväll","Avsluta och förbered nästa dag.","Skärmen bort en timme före läggdags\nPacka väskan\nFörbered mat\nTitta på morgondagens träning\nSov 9–10 timmar"],["5. Off day mobility","Två varv. Ändra vid behov till andra övningar.","Spinal wave 6–8\nDeep squash hold 45–60 s\nAnkle dorsiflexion rocks 10 per sida\nCalf mobility stretch 30 per sida\nAdductor rocks 10\n90/90 hip flow 6 per sida\nHip flexor and hamstring 10 per sida\nAnkle stability på balance pad 20 per fot\nKnäkontroll på balance pad 3 åt vardera håll"]];
+function routines(){if(inside("rutin"))return;const base=["Morgon","Prehab","Återhämtning","Kväll","Off day mobility"],names=[...base,...custom("trt")];if(!names.includes(picked.rt))picked.rt=base[0];
+const t=picked.rt,n=base.indexOf(t),key_=n<0?"rt:"+t:"rt"+n,def=n<0?"":RT[n][2],c=el("div","c"),b=btn(editing?"Klar":"Redigera rutiner",toggle);b.className="go";b.disabled=!ready;
+if(editing)c.append(area(key_,def,"En punkt per rad",t));else info(key_,def).split("\n").filter(x=>x.trim()).forEach(x=>{const r=el("div","r");r.append(el("span",0,x.trim()));c.append(r)});
+if(!c.children.length)c.append(el("p",0,"Tryck på Redigera rutiner för att fylla i."));
+$("rutin").replaceChildren(el("h1",0,"Mina rutiner"),...bar("rt",names,routines,"trt"),b,el("h2",0,t),el("p",0,n<0?"":RT[n][1]),c)}
+function actions(){if(inside("akt"))return;const base=["Duell","Egen box","Utan boll","Med boll"],names=[...base,...custom("tak")];if(!names.includes(picked.ak))picked.ak=base[0];
+const t=picked.ak,n=base.indexOf(t),pre=n<0?"o:"+t:"o"+n,c=el("div","c");
+[["g","Mål på träning och match",n<0?"":AR[n][2]],["o","Övningar",""],["b","Vad gör jag bra?",""],["t","Vad kan jag tänka på?",""],["l","Vad har jag lärt mig?",""],["v","Vad har jag utvecklat?",""],["k","Klipp och situationer",""]].forEach(([f,l,d])=>c.append(el("h2",0,l),area(pre+f,d,"",l)));
+const lk=el("div"),ta=area(pre+"u","","Klistra in en videolänk per rad (https://…)","Videolänkar"),show=()=>lk.replaceChildren(...links(ta.value));ta.addEventListener("input",show);show();c.append(el("h2",0,"Videolänkar"),ta,lk);
+const out=[el("h1",0,"Fotbollsaktioner"),...bar("ak",names,actions,"tak"),el("h2",0,n<0?t:AR[n][0]),el("p",0,n<0?"":AR[n][1]),c];
+if(editing&&n<0){const done=btn("Klar",toggle);done.className="go";out.push(done)}else if(n<0){const ed=btn("Redigera flik",toggle);ed.className="go";out.push(ed)}
+$("akt").replaceChildren(...out)}
+const draft={};
+function quick(){const now=key(Math.min(39,Math.max(0,Math.floor((Date.now()-day(0))/6048e5)))).slice(5),t=pick(tek,now<"01-18"?"01-18":now),a=pick(act,now);
+const card=(box_,title,x,p,extraLinks,go)=>{if(inside(box_))return;const id=p+x[0],c=el("div","c"),lk=el("div"),ta=area("q"+id,"","Länk (https://…) eller kort upplägg","Snabblänk"),show=()=>lk.replaceChildren(...links(ta.value+" "+extraLinks));ta.addEventListener("input",show);show();
+c.append(el("h2",0,title+": "+bn(p,x)),el("p",0,x[2]));[["o","Övningar"],["m","Hur mycket"],["y","Typ av pass"]].forEach(([f,l])=>{if(info(id+f,""))c.append(line(l,info(id+f,"")))});c.append(el("div",0,"Snabblänk"),ta,lk);const b=btn(go[0],go[1]);b.className="go";c.append(b);$(box_).replaceChildren(c,el("p"))};
+card("qt","Teknikblock",t,"t","",["Ändra blockets övningar",()=>{opened.add("t"+t[0]);location.hash="mal"}]);
+if(a[1]!=="Uppehåll"){const names=["Duell","Egen box","Utan boll","Med boll"],n=["Duell och kamp","Egen box","Positionsspel utan boll","Positionsspel med boll"].indexOf(a[1]);card("qa","Aktionsblock",a,"a",info("o"+n+"u",""),["Öppna aktionsfliken",()=>{picked.ak=names[n];location.hash="akt"}])}else $("qa").replaceChildren();
+let last=null;Object.keys(data).filter(k=>/^20/.test(k)).forEach(k=>{const i=Math.round((new Date(k)-day(0))/6048e5);[0,1,3,4].forEach((o,j)=>{const date=slot(i,j),x=data[k]["n"+(j+3)];if(x&&date<=today()&&(!last||date>last.date))last={date,x}})});
+if(inside("pre"))return;const td=today(),wi=Math.floor((new Date(td)-day(0))/6048e5),dn=Math.round((new Date(td)-day(wi*7))/864e5),wk=key(wi);
+let hit=null;for(let i=0;i<40;i++){const pause=key(i).slice(5)>="06-28"&&key(i).slice(5)<"07-19";[0,1,2,3].forEach(j=>{if(slot(i,j)===td&&(!pause||info("d"+key(i)+"-"+j,"")))hit=[i,j]})}
+const c=el("div","c");c.append(el("h2",0,"I dag, "+short(new Date(td))));
+if(!data["f"+td]){c.append(el("h2",0,"Hur mår jag? (1–10)"));Q.forEach(([id,t])=>{const l=el("label",0,info(id,t)),s=el("select");["–",1,2,3,4,5,6,7,8,9,10].forEach((v,n)=>{const o=el("option",0,v);o.value=n||"";s.append(o)});s.value=draft[id]||"";s.disabled=!ready;s.onchange=()=>draft[id]=+s.value;l.append(s);c.append(l)});
+const sv=btn("Spara formen",()=>{const d={};Q.forEach(([id])=>{if(draft[id])d[id]=draft[id]});if(!Object.keys(d).length){$("s").textContent="Betygsätt minst en fråga.";return}data["f"+td]=d;save("f"+td);$("s").textContent="";draw()});sv.className="go";sv.disabled=!ready;c.append(sv)}
+if(hit){const[i,j]=hit,k=key(i),f="n"+(j+3),a=el("textarea");c.append(el("h2",0,"Inför träningen"),line("Aktion",bn("a",pick(act,now))),line("Ta med",last?last.x+" ("+short(new Date(last.date))+")":"Din senaste reflektion visas här."),el("h2",0,"Efter träningen"));
+a.value=(data[k]||{})[f]||"";a.disabled=!ready;a.placeholder="Vad gick bra? Vad tränar jag på?";a.setAttribute("aria-label","Reflektion i dag");const put=()=>{clearTimeout(timers[k]);delete timers[k];save(k)};a.oninput=()=>{data[k]={...data[k],[f]:a.value};clearTimeout(timers[k]);timers[k]=setTimeout(put,800)};a.onchange=put;c.append(a,row("i"+(j+3),"Reflektionen är klar",k))}
+c.append(el("h2",0,"Kväll"));[["s","Skärmfritt 1 h före sömn"],["z","Sömn 9–10 h"],["r","Bokläsning"]].forEach(([p,t])=>{const l=row(p+dn,t,wk);l.firstChild.addEventListener("change",draw);c.append(l)});
+$("pre").replaceChildren(c,el("p"))}
+const opts=(id,n)=>$(id).replaceChildren(...Array.from({length:n+1},(_,i)=>el("option",0,i)));opts("mm",100);opts("mg",6);$("mm").value=90;$("md").value=today();
+const MF=["md","mo","mm","mst","mg","mb","mt"],MK=["date","o","min","st","g","b","t"];
+function matchText(d){return[d.o&&"Mot "+d.o,d.st+", "+d.min+" min, "+d.g+" mål",d.b&&"Bra: "+d.b,d.t&&"Träna på: "+d.t].filter(Boolean).join(". ")}
+function editM(k){cur.g=k;MF.forEach((id,i)=>$(id).value=data[k][MK[i]]??"");scrollTo(0,0)}
+$("ms").onclick=()=>{const d={};MF.forEach((id,i)=>d[MK[i]]=$(id).value.trim());if(!d.date){$("s").textContent="Välj datum för matchen.";return}if(d.st==="Spelade inte"){d.min="0";d.g="0"}const k=cur.g||"g"+Date.now();cur.g=null;data[k]=d;save(k);["mo","mb","mt"].forEach(i=>$(i).value="");$("mg").value=0;$("s").textContent="";draw()};
+function matches(){$("ms").disabled=!ready;const ks=Object.keys(data).filter(k=>k[0]==="g").sort((a,b)=>data[b].date.localeCompare(data[a].date)),all=ks.map(k=>data[k]),sum=f=>all.reduce((n,d)=>n+f(d),0);
+$("msum").replaceChildren(line("Starter",sum(d=>d.st==="Start"?1:0)+" av "+all.length+" matcher"),line("Speltid",sum(d=>+d.min)+" minuter"),line("Mål",sum(d=>+d.g)+" i loggade matcher (säsongsmål: 5 i serien)"));
+$("ml").replaceChildren(...ks.flatMap(k=>{const c=el("div","c");c.append(el("p",0,matchText(data[k])),btn("Redigera",()=>editM(k)));return[el("h2",0,long(data[k].date)),c]}))}
+function trends(){const days=Object.keys(data).filter(k=>k[0]==="f").sort().slice(-3),low=[["k9","Baksidorna"],["k10","Framsidorna"],["k6","Vaderna"],["k7","Ljumskarna"]].filter(([id])=>days.length===3&&new Date(days[2].slice(1))-new Date(days[0].slice(1))<=4*864e5&&new Date(today())-new Date(days[2].slice(1))<=2*864e5&&days.every(k=>data[k][id]&&data[k][id]<=4)).map(x=>x[1]);
+$("warn").replaceChildren(...(low.length?[el("p",0,"⚠️ "+low.join(" och ")+" har varit lågt tre dagar i rad. Säg till tränaren eller fysion innan nästa hårda pass.")]:[]));
+const rows=[];for(let i=0;i<40;i++){const from=day(i*7).toISOString().slice(0,10),to=day(i*7+6).toISOString().slice(0,10),v=Object.keys(data).filter(k=>k[0]==="f"&&k.slice(1)>=from&&k.slice(1)<=to).flatMap(k=>Q.map(q=>data[k][q[0]])),form_=avg(v),done=count(key(i));if(form_||done)rows.push(line(short(day(i*7)),"Form "+num(form_)+" av 10, träning avcheckad "+Math.round(done/33*100)+" %"));}
+const c=el("div","c");c.append(...rows.reverse().slice(0,8).map(r=>r));$("fg").replaceChildren(...(rows.length?[el("h2",0,"Form mot träning"),c]:[]))}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+function chart(box_,title,pts,min,max,ticks){if(!pts.length){$(box_).replaceChildren(el("h2",0,title),el("p",0,"Grafen visas när du har sparat något."));return}
+const W=Math.max(330,40+pts.length*48),X=i=>40+i*48+20,Y=v=>12+(max-Math.min(max,Math.max(min,v)))/(max-min)*170,txt=(x,y,t,a)=>`<text x="${x}" y="${y}" text-anchor="${a||"middle"}" font-size="11" fill="var(--mute)">${esc(t)}</text>`;
+const svg=`<svg width="${W}" height="220" role="img" aria-label="${esc(title)}">`+ticks.map(v=>`<line x1="30" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/>`+txt(24,Y(v)+4,v,"end")).join("")+`<polyline fill="none" stroke="#1f8a59" stroke-width="2.5" points="${pts.map((p,i)=>X(i)+","+Y(p.v)).join(" ")}"/>`+pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.v)}" r="4.5" fill="#1f8a59"/>`+txt(X(i),Y(p.v)-8,num(p.v).replace(",0","")||0)+txt(X(i),200,p.a)+txt(X(i),214,p.b||"")).join("")+"</svg>";
+const c=el("div","c");c.style.overflowX="auto";c.innerHTML=svg;$(box_).replaceChildren(el("h2",0,title),c);c.scrollLeft=W}
+function charts(){chart("fgraf","Min form, dagssnitt 1–10",Object.keys(data).filter(k=>k[0]==="f").sort().map(k=>({v:avg(Q.map(q=>data[k][q[0]])),a:short(new Date(k.slice(1)))})).filter(p=>p.v),1,10,[1,4,7,10]);
+chart("mgraf","Speltid per match",Object.keys(data).filter(k=>k[0]==="g").sort((a,b)=>data[a].date.localeCompare(data[b].date)).map(k=>({v:+data[k].min,a:short(new Date(data[k].date)),b:(data[k].o||"").slice(0,7)})),0,90,[0,30,60,90])}
+const TICK={Teknik:["i0","i1","i2"],Taktik:["i7","i8"],Gym:["i9","i10","i11"]};
+function tick(date,ids){const i=Math.floor((new Date(date)-day(0))/6048e5);if(!ids||i<0||i>39)return;const k=key(i),f=ids.find(f=>!(data[k]||{})[f]);if(f){set(k,f,true);draw()}}
+const mname=m=>fmt(new Date(m+"-01"),{month:"long",year:"numeric"});
+for(let i=1;i<13;i++){const m="2027-"+String(i).padStart(2,"0"),o=el("option",0,mname(m));o.value=m;$("rm").append(o)}
+$("rm").value=today().startsWith("2027")?today().slice(0,7):"2027-01";
+let rdirty=false;["r1","r2","r3"].forEach(i=>$(i).oninput=()=>rdirty=true);$("rm").onchange=()=>{rdirty=false;months()};
+$("rs").onclick=()=>{const k="r"+$("rm").value,d={a:$("r1").value.trim(),b:$("r2").value.trim(),c:$("r3").value.trim()};if(!(d.a||d.b||d.c)){$("s").textContent="Skriv något först.";return}data[k]=d;save(k);rdirty=false;$("s").textContent="";draw()};
+const mtext=d=>[d.a&&"Bättre: "+d.a,d.b&&"Släpar: "+d.b,d.c&&"Fokus: "+d.c].filter(Boolean).join(". ");
+function months(){$("rs").disabled=!ready;const d=data["r"+$("rm").value]||{};if(!rdirty)[["r1","a"],["r2","b"],["r3","c"]].forEach(([i,f])=>$(i).value=d[f]||"");
+$("rl").replaceChildren(...Object.keys(data).filter(k=>/^r20/.test(k)).sort().reverse().flatMap(k=>{const c=el("div","c");c.append(el("p",0,mtext(data[k])),btn("Redigera",()=>{$("rm").value=k.slice(1);rdirty=false;months();scrollTo(0,0)}));return[el("h2",0,mname(k.slice(1))),c]}))}
+function extra(){
+routines();
+editor("we",groups.flat().map((t,i)=>["i"+i,t]));editor("fe",Q);editor("te",TQ);
+Q.forEach(([id,t])=>$(id).parentNode.firstChild.textContent=info(id,t));
+TQ.forEach(([id,t])=>$(id).previousSibling.textContent=info(id,t));$("ts").disabled=!ready;
+actions();analyses();quick();matches();trends();charts();months();}
+$("fc").oninput=()=>dirty=true;
+draw();tab(location.hash.slice(1));
+(async()=>{
+if(window.claude)claude.use("assets").then(x=>{assets=x;if(ready)draw()});
+if(window.claude)claude.use("downloads").then(x=>{dl=x;if(ready)log()});
+const db=window.claude&&await claude.use("db"),user=db&&await claude.use("user");
+const fail=()=>{$("s").textContent="Kunde inte nå det du sparat. Kontrollera nätet och öppna appen igen."};
+if(!window.claude)dl={save:async({filename,data})=>{const a=el("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/plain;charset=utf-8"}));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}};
+if(!db||!user){try{data=JSON.parse(localStorage.getItem("chk27"))||{}}catch(e){}ready=true;$("s").textContent="";save=()=>{try{localStorage.setItem("chk27",JSON.stringify(data))}catch(e){$("s").textContent="Det gick inte att spara."}};remove=k=>{delete data[k];save()};draw();return}
+const col=db.collection("data/users/"+await user.id()),queue={},pending={};
+remove=k=>{delete data[k];pending[k]=(pending[k]||0)+1;queue[k]=(queue[k]||Promise.resolve()).then(()=>col.doc(k).delete()).catch(()=>{$("s").textContent="Det gick inte att ta bort."}).finally(()=>pending[k]--)};
+save=k=>{pending[k]=(pending[k]||0)+1;queue[k]=(queue[k]||Promise.resolve()).then(()=>col.doc(k).set({...data[k]})).then(()=>{$("s").textContent=""},()=>{$("s").textContent="Det gick inte att spara. Försök igen."}).finally(()=>pending[k]--)};
+const t=setTimeout(fail,10000);
+col.onSnapshot(q=>{if(!ready&&q.metadata&&q.metadata.fromCache)return;clearTimeout(t);q.docs.forEach(d=>{if(!pending[d.id]&&!timers[d.id]&&!(d.id===key(w)&&typing()))data[d.id]={...d.data()}});ready=true;$("s").textContent="";draw()},fail);
+})();
+</script>
+</body>
+</html>

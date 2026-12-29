@@ -1,20 +1,27 @@
-<script>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
 (async()=>{
   const SUPABASE_URL = "https://gmaewijbpvsfkndefsxm.supabase.co";
   const SUPABASE_KEY = "sb_publishable_IRCg3HCw-SfLvsm9crBWsQ_CnwN1YPg";
 
-const sb = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY,
-  {
-    auth: {
-      persistSession: true,
-      autoRefreshToken: true,
-      detectSessionInUrl: true
-    }
+  if (!window.supabase) {
+    document.body.innerHTML = "Supabase kunde inte laddas. Kontrollera internetanslutningen.";
+    return;
   }
-);
+
+  const sb = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY,
+    {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true
+      }
+    }
+  );
 
   const login = document.createElement("div");
   login.style.cssText = `
@@ -48,7 +55,6 @@ const sb = window.supabase.createClient(
 
   async function loadData(user) {
     currentUser = user;
-
     message.textContent = "Hämtar din säsong...";
 
     const { data: row, error } = await sb
@@ -73,13 +79,12 @@ const sb = window.supabase.createClient(
         });
 
       if (insertError) {
-        message.textContent = "Kunde inte skapa din data.";
+        message.textContent = "Kunde inte skapa din data: " + insertError.message;
         return;
       }
     }
 
     ready = true;
-
     login.remove();
 
     save = function() {
@@ -129,12 +134,13 @@ const sb = window.supabase.createClient(
     });
 
     if (error) {
-      message.textContent = "Fel e-post eller lösenord.";
+      message.textContent = error.message;
       loginButton.disabled = false;
       return;
     }
 
     await loadData(result.user);
+    loginButton.disabled = false;
   };
 
   login.querySelector("#sbPassword").addEventListener("keydown", e => {
@@ -144,7 +150,7 @@ const sb = window.supabase.createClient(
   const { data: sessionData, error } = await sb.auth.getSession();
 
   if (error) {
-    message.textContent = "Kunde inte ansluta till Supabase.";
+    message.textContent = "Kunde inte ansluta: " + error.message;
     return;
   }
 
@@ -153,3 +159,4 @@ const sb = window.supabase.createClient(
   }
 
 })();
+</script>

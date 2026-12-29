@@ -1,27 +1,18 @@
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
 (async()=>{
   const SUPABASE_URL = "https://gmaewijbpvsfkndefsxm.supabase.co";
   const SUPABASE_KEY = "sb_publishable_IRCg3HCw-SfLvsm9crBWsQ_CnwN1YPg";
 
-  if (!window.supabase) {
-    document.body.innerHTML = "Supabase kunde inte laddas. Kontrollera internetanslutningen.";
-    return;
-  }
-
-  const sb = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY,
-    {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true
-      }
+const sb = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY,
+  {
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true
     }
-  );
+  }
+);
 
   const login = document.createElement("div");
   login.style.cssText = `
@@ -55,6 +46,7 @@
 
   async function loadData(user) {
     currentUser = user;
+
     message.textContent = "Hämtar din säsong...";
 
     const { data: row, error } = await sb
@@ -79,12 +71,13 @@
         });
 
       if (insertError) {
-        message.textContent = "Kunde inte skapa din data: " + insertError.message;
+        message.textContent = "Kunde inte skapa din data.";
         return;
       }
     }
 
     ready = true;
+
     login.remove();
 
     save = function() {
@@ -134,13 +127,12 @@
     });
 
     if (error) {
-      message.textContent = error.message;
+      message.textContent = "Fel e-post eller lösenord.";
       loginButton.disabled = false;
       return;
     }
 
     await loadData(result.user);
-    loginButton.disabled = false;
   };
 
   login.querySelector("#sbPassword").addEventListener("keydown", e => {
@@ -150,7 +142,7 @@
   const { data: sessionData, error } = await sb.auth.getSession();
 
   if (error) {
-    message.textContent = "Kunde inte ansluta: " + error.message;
+    message.textContent = "Kunde inte ansluta till Supabase.";
     return;
   }
 
@@ -159,4 +151,3 @@
   }
 
 })();
-</script>
